@@ -1,0 +1,24 @@
+# Non-secret settings. The key and base URL come from the environment, never from this file.
+model: gpt-4o-mini
+judge_model: gpt-4o
+embedding_model: text-embedding-3-small
+temperature: 0
+seed: 20261221
+timeout_seconds: 90          # the endpoint stalls now and then; retries stay capped
+max_retries: 2
+today: "2026-11-30"          # the desk's "today"; the dates in the data are relative to it
+data_dir: data
+limits:
+  max_hops: 3                # a ceiling on specialists per request; two specialists, each called once, never reach it
+  max_searches: 3            # policy agent
+  max_tool_calls: 4          # risk agent
+  top_k: 4                   # chunks returned per search
+  rrf_k: 60                  # reciprocal rank fusion constant
+  default_expiry_days: 90
+thresholds:
+  geval: 0.5                 # judged scores at or above this pass
+prompts:                     # the prompt versions this release expects; the loader refuses a mismatch
+  router: "1.1.0"
+  policy_agent: "1.1.1"
+  risk_agent: "1.0.0"
+  decision: "1.1.0"

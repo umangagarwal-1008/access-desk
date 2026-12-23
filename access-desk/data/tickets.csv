@@ -1,0 +1,31 @@
+ticket_id,summary,status,ticket_type,opened_by,opened_date,closed_date
+T-2031,Search suggestions return stale results after the index rebuild; compare the rebuild logs with the commit history of the source repo.,open,task,E-1002,2026-11-22,
+T-2033,Add a retry to the nightly export from the analytics warehouse to the reporting portal; the job fails about once a week on a timeout.,open,change,E-1029,2026-11-14,
+T-2035,Customer reported a duplicate charge on an invoice; check the billing platform entries for the account and confirm with finance.,closed,incident,E-1028,2026-11-18,2026-11-20
+T-2038,Upgrade the build runners in the CI pipeline to the new base image before the end of the quarter.,in_progress,change,E-1013,2026-11-09,
+T-2040,"New starter in Customer Support needs the standard desk setup, including the support desk.",closed,task,E-1024,2026-11-02,2026-11-03
+T-2041,Investigate the p95 latency regression in search ranking since the 2026-11-12 release; compare query timings before and after in the analytics warehouse.,open,task,E-1004,2026-11-24,
+T-2043,Quarterly review of who can read the HR system; export the list of readers for the security team.,open,task,E-1019,2026-11-07,
+T-2046,Product page images load slowly on mobile; compare the CDN settings with the image sizes stored for the catalogue.,open,incident,E-1020,2026-11-05,
+T-2048,Rotate the service account keys used by the checkout service before the end of the month.,in_progress,change,E-1010,2026-11-22,
+T-2050,Prepare the month-end close checklist and confirm report access to the billing platform for the finance team.,open,task,E-1036,2026-11-11,
+T-2052,Investigate a spike of 502 errors on the production cluster between 02:00 and 02:20 on 2026-11-18.,closed,incident,E-1014,2026-11-18,2026-11-19
+T-2054,Draft the data retention summary for the customer records system for the annual audit.,open,task,E-1019,2026-11-05,
+T-2056,Add a preferred-language column to the customer support dashboards in the reporting portal.,closed,change,E-1015,2026-11-19,2026-11-20
+T-2057,Hotfix for the empty-cart crash in checkout (HTTP 500 when the cart page loads). The patch has to be rolled out to the production cluster today.,open,change,E-1010,2026-11-30,
+T-2059,Contractor onboarding: confirm which systems the new Data Platform contractor needs and for how long.,in_progress,task,E-1003,2026-11-03,
+T-2061,Refund macro text in the support desk is out of date after the policy change; update the five macros.,closed,task,E-1022,2026-11-24,2026-11-25
+T-2063,Typo on the catalogue admin page: the status label reads 'Discontinuted'. Fix the spelling in the page template.,open,change,E-1009,2026-11-27,
+T-2064,Reconcile October invoices against the revenue table in the analytics warehouse; three accounts differ by more than 50 dollars.,open,task,E-1008,2026-11-26,
+T-2066,Clean up unused branches in the source repo for the old mobile app.,closed,task,E-1020,2026-11-07,2026-11-09
+T-2068,The weekly report of failed pipeline runs is missing two repositories; fix the list in the CI configuration.,open,change,E-1013,2026-11-25,
+T-2070,Plan the load test for the winter promotion on the production cluster; agree the window with the platform owner.,open,task,E-1012,2026-11-11,
+T-2072,Update the onboarding guide for the HR system with screenshots of the new leave screen.,closed,task,E-1025,2026-11-22,2026-11-23
+T-2074,Check why the catalogue import skipped 40 products last Tuesday; the log shows a schema mismatch.,closed,incident,E-1003,2026-11-12,2026-11-14
+T-2076,Request a dashboard of ticket volumes by week for support leadership.,open,task,E-1016,2026-11-27,
+T-2078,"Handover of the October billing reconciliation from Anneliese Marchetti, who has moved to Product Management. She needs to finish the run in the billing platform before the books close on 2026-12-11.",open,handover,E-1008,2026-11-24,
+T-2079,Add two-factor prompts to the admin pages of the support desk.,in_progress,change,E-1039,2026-11-03,
+T-2081,Investigate slow queries on the analytics warehouse during the 09:00 refresh window.,open,incident,E-1029,2026-11-16,
+T-2083,Migrate the staging environment for the checkout service to the new cluster; production is not affected.,open,change,E-1012,2026-11-13,
+T-2085,Review access for two leavers from the product team and confirm everything was removed.,closed,task,E-1030,2026-11-08,2026-11-10
+T-2088,A customer asked for a copy of the data we hold about them; collect it from customer records and send it through the privacy team.,open,task,E-1028,2026-11-04,
