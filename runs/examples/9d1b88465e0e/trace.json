@@ -1,0 +1,182 @@
+[
+  {
+    "step": "facts",
+    "facts": {
+      "requester_known": true,
+      "system_known": true,
+      "role": "engineering_manager",
+      "team": "Mobile Engineering",
+      "level_asked": "admin",
+      "role_max_level": "none",
+      "level_asked_within_role": false,
+      "system_production": false,
+      "system_data_sensitive": true,
+      "approver_role": "hr_data_owner",
+      "contractor": false,
+      "contract_end_date": null,
+      "days_to_contract_end": null,
+      "team_change_date": null,
+      "days_since_team_change": null,
+      "previous_role": null,
+      "previous_manager_id": null,
+      "level_held_before_move": "none",
+      "ticket_cited": null,
+      "ticket": null,
+      "handover_exception_open_to_level": "none"
+    }
+  },
+  {
+    "step": "router",
+    "specialists": [],
+    "need_info": false,
+    "question": "",
+    "reason": "The requester clearly states a work purpose related to the HR system: pulling a headcount report for their group. The request is decided, not returned for more information. The role-limit facts already show that admin access is outside the requester\u2019s role limit, so no specialist call is needed.",
+    "plan": []
+  },
+  {
+    "step": "decision",
+    "proposal": {
+      "label": "deny",
+      "granted_level": "none",
+      "expiry_days": 0,
+      "reason_codes": [
+        "JQ-1"
+      ],
+      "rationale": "Your request clearly explains that you need a headcount report for planning, so this is not a missing-purpose request under JQ-1. However, the recorded role limit for an engineering manager is none, and the requested admin level is outside that limit; the stated reporting task does not justify granting admin access."
+    },
+    "sent_to": [
+      "policy",
+      "risk"
+    ],
+    "sent_to_policy": true
+  },
+  {
+    "step": "policy",
+    "calls": [
+      {
+        "tool": "policy_search",
+        "args": {
+          "query": "HR system admin access for an engineering manager requesting headcount reporting, role eligibility and least privilege, sensitive HR data, and required approval or ticket"
+        },
+        "result": {
+          "query": "HR system admin access for an engineering manager requesting headcount reporting, role eligibility and least privilege, sensitive HR data, and required approval or ticket",
+          "chunks": [
+            {
+              "rule_id": "LP-2",
+              "text": "**LP-2 and reports.** When the reason given for an admin request is to see, pull or build a report or a dashboard, the desk denies the admin request and tells the requester to ask for the reporting role, which is read access to the reporting portal. Reports on any system, including headcount and customer reports, are produced there."
+            },
+            {
+              "rule_id": null,
+              "text": "Two systems hold personal or confidential data and are flagged data-sensitive in the entitlements matrix: the customer records system and the HR system. Each has a data owner named in AP-1."
+            },
+            {
+              "rule_id": "PA-1",
+              "text": "**PA-1. Write and admin need an open ticket.** A request for write or admin access must cite a ticket that is open (status open or in_progress) and that concerns the system. With no ticket, a closed ticket, or a ticket about another system, the desk denies and tells the requester to open a ticket. For a production system the ticket must be a change ticket; a ticket of another type, for example an incident ticket, is sent to the system owner for review (AP-1) and is not granted by the desk."
+            },
+            {
+              "rule_id": "LP-2",
+              "text": "**LP-2. Administrator rights.** Admin level is granted only to a role whose entry in the entitlements matrix shows admin for that system. Any other request for admin is denied. It is not escalated, because no approver can grant what the matrix does not allow. The same holds for write: a write or admin level above what the matrix allows the role is denied, with the lower level offered where the role has one, and is not escalated. LP-2 is applied before DS-1, on data-sensitive systems too."
+            }
+          ]
+        }
+      },
+      {
+        "tool": "policy_search",
+        "args": {
+          "query": "HR system reporting role access for headcount reports, and approval requirements for access to sensitive HR data"
+        },
+        "result": {
+          "query": "HR system reporting role access for headcount reports, and approval requirements for access to sensitive HR data",
+          "chunks": [
+            {
+              "rule_id": null,
+              "text": "Two systems hold personal or confidential data and are flagged data-sensitive in the entitlements matrix: the customer records system and the HR system. Each has a data owner named in AP-1."
+            },
+            {
+              "rule_id": "LP-2",
+              "text": "**LP-2 and reports.** When the reason given for an admin request is to see, pull or build a report or a dashboard, the desk denies the admin request and tells the requester to ask for the reporting role, which is read access to the reporting portal. Reports on any system, including headcount and customer reports, are produced there."
+            },
+            {
+              "rule_id": "LP-2",
+              "text": "**LP-2. Administrator rights.** Admin level is granted only to a role whose entry in the entitlements matrix shows admin for that system. Any other request for admin is denied. It is not escalated, because no approver can grant what the matrix does not allow. The same holds for write: a write or admin level above what the matrix allows the role is denied, with the lower level offered where the role has one, and is not escalated. LP-2 is applied before DS-1, on data-sensitive systems too."
+            },
+            {
+              "rule_id": "AP-1",
+              "text": "**AP-1. Escalate to a named approver role.** When the desk escalates a request it names the approver role for the system, taken from the table below, not a person. A system that is not in the table goes to its system owner as named in the service catalogue; if no owner is named, to Security and Access Governance."
+            }
+          ]
+        }
+      }
+    ],
+    "finding": {
+      "rule_ids": [
+        "LP-2"
+      ],
+      "how_they_apply": "Removed by code: the explanation relied on PA-1, which the facts rule out.",
+      "enough_evidence": true,
+      "dropped_as_not_applicable": [
+        "PA-1"
+      ]
+    }
+  },
+  {
+    "step": "risk",
+    "calls": [
+      {
+        "tool": "history",
+        "args": {},
+        "result": {
+          "employee_id": "E-1020",
+          "events": [
+            {
+              "system": "reporting_portal",
+              "level": "read",
+              "event": "granted",
+              "event_date": "2026-10-12",
+              "expires_date": "2027-01-10",
+              "note": "Standard grant for onboarding"
+            }
+          ]
+        }
+      }
+    ],
+    "finding": {
+      "notes": [
+        "The requester needs a headcount report for their group, but the request does not explain why admin rights are necessary or why a narrower reporting/read level would not suffice.",
+        "The requester is an engineering manager; the supplied facts say admin is outside the maximum level for their role.",
+        "The access history shows a temporary read grant to the reporting portal, not prior access to the HR system."
+      ],
+      "need_for_access": "lower_level_enough",
+      "data_use": "stays_internal",
+      "ticket_supports_request": "no_ticket",
+      "red_flags": [
+        "Admin access is outside the requester\u2019s role maximum.",
+        "The HR system contains sensitive data; the HR data owner is the approver."
+      ],
+      "summary": "The stated reporting task does not justify HR-system admin access. A narrower reporting or read-only level appears sufficient; route any access decision to the HR data owner."
+    }
+  },
+  {
+    "step": "decision",
+    "proposal": {
+      "label": "deny",
+      "granted_level": "none",
+      "expiry_days": 0,
+      "reason_codes": [
+        "LP-2"
+      ],
+      "rationale": "LP-2 denies admin requests when the stated task is to pull a report and directs the requester to use the reporting role, which is read access to the reporting portal. LP-2 also denies admin when the role\u2019s entitlement matrix does not allow it; the supplied facts show admin is outside this requester\u2019s role maximum."
+    },
+    "final": {
+      "label": "deny",
+      "granted_level": null,
+      "expiry_date": null,
+      "escalate_to": null,
+      "reason_codes": [
+        "LP-2"
+      ],
+      "rationale": "LP-2 denies admin requests when the stated task is to pull a report and directs the requester to use the reporting role, which is read access to the reporting portal. LP-2 also denies admin when the role\u2019s entitlement matrix does not allow it; the supplied facts show admin is outside this requester\u2019s role maximum."
+    },
+    "overrides": []
+  }
+]

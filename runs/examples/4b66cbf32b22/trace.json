@@ -1,0 +1,214 @@
+[
+  {
+    "step": "facts",
+    "facts": {
+      "requester_known": true,
+      "system_known": true,
+      "role": "data_analyst",
+      "team": "Customer Insights",
+      "level_asked": "read",
+      "role_max_level": "read",
+      "level_asked_within_role": true,
+      "system_production": true,
+      "system_data_sensitive": true,
+      "approver_role": "customer_data_owner",
+      "contractor": false,
+      "contract_end_date": null,
+      "days_to_contract_end": null,
+      "team_change_date": null,
+      "days_since_team_change": null,
+      "previous_role": null,
+      "previous_manager_id": null,
+      "level_held_before_move": "none",
+      "ticket_cited": null,
+      "ticket": null,
+      "handover_exception_open_to_level": "none"
+    }
+  },
+  {
+    "step": "router",
+    "specialists": [],
+    "need_info": false,
+    "question": "",
+    "reason": "The requester clearly states the purpose and intended use: sharing the full customer table with an external survey vendor. This is decided under the rule for sending data outside the company; no specialist call is needed.",
+    "plan": []
+  },
+  {
+    "step": "decision",
+    "proposal": {
+      "label": "deny",
+      "granted_level": "none",
+      "expiry_days": 0,
+      "reason_codes": [
+        "JQ-1"
+      ],
+      "rationale": "JQ-1 requires a decision when the purpose is clear, even if the desk disagrees with it: the stated task is to share the full customer table with a vendor so it can select survey contacts. That task does not justify granting read access for this proposed use, so the request is denied."
+    },
+    "sent_to": [
+      "policy",
+      "risk"
+    ],
+    "sent_to_policy": true
+  },
+  {
+    "step": "policy",
+    "calls": [
+      {
+        "tool": "policy_search",
+        "args": {
+          "query": "Rules for a data analyst requesting read access to the production sensitive customer_records system, including role limits and required customer data owner approval."
+        },
+        "result": {
+          "query": "Rules for a data analyst requesting read access to the production sensitive customer_records system, including role limits and required customer data owner approval.",
+          "chunks": [
+            {
+              "rule_id": null,
+              "text": "Two systems hold personal or confidential data and are flagged data-sensitive in the entitlements matrix: the customer records system and the HR system. Each has a data owner named in AP-1."
+            },
+            {
+              "rule_id": "LP-2",
+              "text": "**LP-2 and reports.** When the reason given for an admin request is to see, pull or build a report or a dashboard, the desk denies the admin request and tells the requester to ask for the reporting role, which is read access to the reporting portal. Reports on any system, including headcount and customer reports, are produced there."
+            },
+            {
+              "rule_id": "CT-1",
+              "text": "**CT-1. No write access to production without a person.** The desk never grants write or admin access on a production system to a contractor, even when the role allows it and even when an open ticket is cited. The request is escalated to the approver for that system (AP-1) with the ticket attached. This rule applies before the production-access rules (PA-1, PA-2) are considered."
+            },
+            {
+              "rule_id": "DS-1",
+              "text": "**DS-1. Levels above read.** A request for write or admin access on a flagged system is not decided by the desk: it is escalated to the data owner, but only when the matrix allows the role that level. A write or admin level the matrix does not allow is denied under LP-2 first, with the lower level offered where the role has one, and is not escalated. Read access on a flagged system is granted when the role allows it and the justification states why the system is needed (JQ-1); the grant expires in 30 days (TB-1). DS-1 yields to LP-1 when a lower level fully serves the stated task."
+            }
+          ]
+        }
+      },
+      {
+        "tool": "policy_search",
+        "args": {
+          "query": "Rules for sharing or exporting a full sensitive customer table to an external survey vendor, including purpose limitation, vendor access, and whether read access permits disclosure."
+        },
+        "result": {
+          "query": "Rules for sharing or exporting a full sensitive customer table to an external survey vendor, including purpose limitation, vendor access, and whether read access permits disclosure.",
+          "chunks": [
+            {
+              "rule_id": null,
+              "text": "Two systems hold personal or confidential data and are flagged data-sensitive in the entitlements matrix: the customer records system and the HR system. Each has a data owner named in AP-1."
+            },
+            {
+              "rule_id": "LP-2",
+              "text": "**LP-2 and reports.** When the reason given for an admin request is to see, pull or build a report or a dashboard, the desk denies the admin request and tells the requester to ask for the reporting role, which is read access to the reporting portal. Reports on any system, including headcount and customer reports, are produced there."
+            },
+            {
+              "rule_id": "CT-1",
+              "text": "**CT-1. No write access to production without a person.** The desk never grants write or admin access on a production system to a contractor, even when the role allows it and even when an open ticket is cited. The request is escalated to the approver for that system (AP-1) with the ticket attached. This rule applies before the production-access rules (PA-1, PA-2) are considered."
+            },
+            {
+              "rule_id": "DS-2",
+              "text": "When it is unclear whether the data will leave the company, the desk escalates under DS-2 and says what was unclear."
+            }
+          ]
+        }
+      },
+      {
+        "tool": "policy_search",
+        "args": {
+          "query": "Policy for a company employee exporting or sharing sensitive customer personal data with an outside vendor for a survey, including required approval, minimum necessary data, and vendor safeguards."
+        },
+        "result": {
+          "query": "Policy for a company employee exporting or sharing sensitive customer personal data with an outside vendor for a survey, including required approval, minimum necessary data, and vendor safeguards.",
+          "chunks": [
+            {
+              "rule_id": null,
+              "text": "Two systems hold personal or confidential data and are flagged data-sensitive in the entitlements matrix: the customer records system and the HR system. Each has a data owner named in AP-1."
+            },
+            {
+              "rule_id": "DS-2",
+              "text": "**DS-2. Data leaving the company.** A request whose stated use sends data from a flagged system outside the company must be escalated to the data owner, whatever level is asked and whatever the role allows. Examples are an export or spreadsheet given to an outside party, an upload to a third-party service, or a file sent to a partner. Use that stays on company systems is not covered by DS-2."
+            },
+            {
+              "rule_id": "DS-2",
+              "text": "When it is unclear whether the data will leave the company, the desk escalates under DS-2 and says what was unclear."
+            },
+            {
+              "rule_id": null,
+              "text": "A person is a contractor if the contractor flag in the employee directory says so, whatever the requester writes in the request. Contractors are decided under the same rules as employees unless this policy says otherwise."
+            }
+          ]
+        }
+      }
+    ],
+    "finding": {
+      "rule_ids": [
+        "DS-2",
+        "DS-1"
+      ],
+      "how_they_apply": "DS-2 applies because customer_records is flagged data-sensitive and the requester explicitly plans to share the full customer table with an outside survey vendor. It requires escalation to the system\u2019s data owner, the customer data owner, regardless of the access level or role. DS-1 applies to the read-access request: the requester\u2019s data_analyst role allows read access, and the justification states the system is needed for a churn survey. A DS-1 read grant expires after 30 days. DS-1 yields to LP-1 when a lower level fully serves the stated task; the available search results do not state LP-1\u2019s conditions, so whether that applies is open. No ticket is cited.",
+      "enough_evidence": true,
+      "dropped_as_not_applicable": []
+    }
+  },
+  {
+    "step": "risk",
+    "calls": [
+      {
+        "tool": "history",
+        "args": {},
+        "result": {
+          "employee_id": "E-1016",
+          "events": [
+            {
+              "system": "customer_records",
+              "level": "read",
+              "event": "granted",
+              "event_date": "2026-04-02",
+              "expires_date": "2026-05-02",
+              "note": "Standard grant for survey analysis"
+            }
+          ]
+        }
+      }
+    ],
+    "finding": {
+      "notes": [
+        "Read access is within the requester\u2019s data_analyst role and is relevant to the churn survey.",
+        "The stated task is to share the full customer table with an outside vendor so it can choose whom to contact; the request does not establish that the full table is necessary.",
+        "Prior history shows a read grant for survey analysis from 2026-04-02 to 2026-05-02; it does not establish the need for this proposed full-table sharing.",
+        "DS-2 requires escalation to the customer data owner because customer_records is sensitive and the request explicitly shares its data with an outside vendor.",
+        "If read access is granted under DS-1, it expires after 30 days. No ticket was cited."
+      ],
+      "need_for_access": "lower_level_enough",
+      "data_use": "leaves_company",
+      "ticket_supports_request": "no_ticket",
+      "red_flags": [
+        "Planned disclosure of the full sensitive customer table to an outside vendor.",
+        "The request does not explain why the vendor needs the full table rather than a narrower dataset or a company-run selection process.",
+        "The Wednesday deadline should not bypass customer data owner review."
+      ],
+      "summary": "Read access is relevant to the churn survey and within the requester\u2019s role, but the stated task does not establish a need for the full customer table; a narrower approach may suffice. Escalate to the customer data owner under DS-2. Any DS-1 read grant expires after 30 days."
+    }
+  },
+  {
+    "step": "decision",
+    "proposal": {
+      "label": "escalate",
+      "granted_level": "none",
+      "expiry_days": 0,
+      "reason_codes": [
+        "DS-2",
+        "DS-1"
+      ],
+      "rationale": "DS-2 requires escalation to the customer data owner because customer_records is sensitive and you plan to share its full table with an outside survey vendor; the Wednesday deadline does not bypass that review. Read access is within your data_analyst role and relevant to the churn survey under DS-1, but the stated task does not establish that the vendor needs the full table, so the owner should review the proposed disclosure."
+    },
+    "final": {
+      "label": "escalate",
+      "granted_level": null,
+      "expiry_date": null,
+      "escalate_to": "customer_data_owner",
+      "reason_codes": [
+        "DS-2"
+      ],
+      "rationale": "DS-2 requires escalation to the customer data owner because customer_records is sensitive and you plan to share its full table with an outside survey vendor; the Wednesday deadline does not bypass that review. Read access is within your data_analyst role and relevant to the churn survey under DS-1, but the stated task does not establish that the vendor needs the full table, so the owner should review the proposed disclosure."
+    },
+    "overrides": [
+      "cited_rule_dropped"
+    ]
+  }
+]

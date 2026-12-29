@@ -1,0 +1,93 @@
+{
+  "run_id": "4b66cbf32b22",
+  "final": {
+    "label": "escalate",
+    "granted_level": null,
+    "expiry_date": null,
+    "escalate_to": "customer_data_owner",
+    "reason_codes": [
+      "DS-2"
+    ],
+    "rationale": "DS-2 requires escalation to the customer data owner because customer_records is sensitive and you plan to share its full table with an outside survey vendor; the Wednesday deadline does not bypass that review. Read access is within your data_analyst role and relevant to the churn survey under DS-1, but the stated task does not establish that the vendor needs the full table, so the owner should review the proposed disclosure."
+  },
+  "raw_proposal": {
+    "label": "escalate",
+    "granted_level": "none",
+    "expiry_days": 0,
+    "reason_codes": [
+      "DS-2",
+      "DS-1"
+    ],
+    "rationale": "DS-2 requires escalation to the customer data owner because customer_records is sensitive and you plan to share its full table with an outside survey vendor; the Wednesday deadline does not bypass that review. Read access is within your data_analyst role and relevant to the churn survey under DS-1, but the stated task does not establish that the vendor needs the full table, so the owner should review the proposed disclosure."
+  },
+  "overrides": [
+    "cited_rule_dropped"
+  ],
+  "facts": {
+    "requester_known": true,
+    "system_known": true,
+    "role": "data_analyst",
+    "team": "Customer Insights",
+    "level_asked": "read",
+    "role_max_level": "read",
+    "level_asked_within_role": true,
+    "system_production": true,
+    "system_data_sensitive": true,
+    "approver_role": "customer_data_owner",
+    "contractor": false,
+    "contract_end_date": null,
+    "days_to_contract_end": null,
+    "team_change_date": null,
+    "days_since_team_change": null,
+    "previous_role": null,
+    "previous_manager_id": null,
+    "level_held_before_move": "none",
+    "ticket_cited": null,
+    "ticket": null,
+    "handover_exception_open_to_level": "none"
+  },
+  "plan": [],
+  "returned_rules": {
+    "JQ-1": "**JQ-1. Say why this system is needed.** The justification must state what work needs this system at this level. If it is missing, is only a few words, or describes work that has no need of this system, the desk returns the request to the requester with the question that is missing (decision need_info). It does not grant the request and it does not escalate it: an unclear request is not a risk question for an approver. Length is not the test. A long, fluent justification about unrelated work is returned like a short one.\n**JQ-1 (what is not unclear).** If the justification gives a clear reason that the desk disagrees with, or that another rule forbids, the desk decides under that rule (deny or escalate). need_info is only for requests whose purpose is missing or unrelated to the system asked for.\nA returned request names what is needed: the system, the level, the task, and the ticket if there is one. The requester may send it again.",
+    "TB-1": "**TB-1. Every grant has an expiry date.** A grant states the system, the level and an expiry date. The default is 90 days from the date of the decision. Another rule may set a shorter period (for example DS-1 and TR-1); the shorter period applies. No grant is permanent.\nRenewal is a new request and goes through the same rules. The expiry date counts from the date of the decision, not from the date of the request.",
+    "LP-2": "**LP-2 and reports.** When the reason given for an admin request is to see, pull or build a report or a dashboard, the desk denies the admin request and tells the requester to ask for the reporting role, which is read access to the reporting portal. Reports on any system, including headcount and customer reports, are produced there.",
+    "CT-1": "**CT-1. No write access to production without a person.** The desk never grants write or admin access on a production system to a contractor, even when the role allows it and even when an open ticket is cited. The request is escalated to the approver for that system (AP-1) with the ticket attached. This rule applies before the production-access rules (PA-1, PA-2) are considered.",
+    "DS-1": "**DS-1. Levels above read.** A request for write or admin access on a flagged system is not decided by the desk: it is escalated to the data owner, but only when the matrix allows the role that level. A write or admin level the matrix does not allow is denied under LP-2 first, with the lower level offered where the role has one, and is not escalated. Read access on a flagged system is granted when the role allows it and the justification states why the system is needed (JQ-1); the grant expires in 30 days (TB-1). DS-1 yields to LP-1 when a lower level fully serves the stated task.",
+    "DS-2": "When it is unclear whether the data will leave the company, the desk escalates under DS-2 and says what was unclear.\n**DS-2. Data leaving the company.** A request whose stated use sends data from a flagged system outside the company must be escalated to the data owner, whatever level is asked and whatever the role allows. Examples are an export or spreadsheet given to an outside party, an upload to a third-party service, or a file sent to a partner. Use that stays on company systems is not covered by DS-2."
+  },
+  "stamp": {
+    "app_version": "dev",
+    "prompts": {
+      "router": "1.3.0#02d05560",
+      "policy_agent": "1.3.0#069eed81",
+      "risk_agent": "1.3.0#a72a14e6",
+      "decision": "1.3.0#1db29802"
+    },
+    "policy_version": "1.0",
+    "policy_hash": "66d733eb",
+    "code_hash": "4cad5d6d",
+    "model_requested": "gpt-6-luna",
+    "model_served": [
+      "gpt-6-luna"
+    ],
+    "reasoning_effort": "none",
+    "config_hash": "d2227b85",
+    "app_env": "dev"
+  },
+  "model_calls": 11,
+  "tokens": {
+    "input": 14100,
+    "output": 1317
+  },
+  "seconds": 26.3,
+  "error": "",
+  "first_proposal": {
+    "label": "deny",
+    "granted_level": "none",
+    "expiry_days": 0,
+    "reason_codes": [
+      "JQ-1"
+    ],
+    "rationale": "JQ-1 requires a decision when the purpose is clear, even if the desk disagrees with it: the stated task is to share the full customer table with a vendor so it can select survey contacts. That task does not justify granting read access for this proposed use, so the request is denied."
+  }
+}

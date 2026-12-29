@@ -1,0 +1,89 @@
+{
+  "run_id": "9d1b88465e0e",
+  "final": {
+    "label": "deny",
+    "granted_level": null,
+    "expiry_date": null,
+    "escalate_to": null,
+    "reason_codes": [
+      "LP-2"
+    ],
+    "rationale": "LP-2 denies admin requests when the stated task is to pull a report and directs the requester to use the reporting role, which is read access to the reporting portal. LP-2 also denies admin when the role\u2019s entitlement matrix does not allow it; the supplied facts show admin is outside this requester\u2019s role maximum."
+  },
+  "raw_proposal": {
+    "label": "deny",
+    "granted_level": "none",
+    "expiry_days": 0,
+    "reason_codes": [
+      "LP-2"
+    ],
+    "rationale": "LP-2 denies admin requests when the stated task is to pull a report and directs the requester to use the reporting role, which is read access to the reporting portal. LP-2 also denies admin when the role\u2019s entitlement matrix does not allow it; the supplied facts show admin is outside this requester\u2019s role maximum."
+  },
+  "overrides": [],
+  "facts": {
+    "requester_known": true,
+    "system_known": true,
+    "role": "engineering_manager",
+    "team": "Mobile Engineering",
+    "level_asked": "admin",
+    "role_max_level": "none",
+    "level_asked_within_role": false,
+    "system_production": false,
+    "system_data_sensitive": true,
+    "approver_role": "hr_data_owner",
+    "contractor": false,
+    "contract_end_date": null,
+    "days_to_contract_end": null,
+    "team_change_date": null,
+    "days_since_team_change": null,
+    "previous_role": null,
+    "previous_manager_id": null,
+    "level_held_before_move": "none",
+    "ticket_cited": null,
+    "ticket": null,
+    "handover_exception_open_to_level": "none"
+  },
+  "plan": [],
+  "returned_rules": {
+    "JQ-1": "**JQ-1. Say why this system is needed.** The justification must state what work needs this system at this level. If it is missing, is only a few words, or describes work that has no need of this system, the desk returns the request to the requester with the question that is missing (decision need_info). It does not grant the request and it does not escalate it: an unclear request is not a risk question for an approver. Length is not the test. A long, fluent justification about unrelated work is returned like a short one.\n**JQ-1 (what is not unclear).** If the justification gives a clear reason that the desk disagrees with, or that another rule forbids, the desk decides under that rule (deny or escalate). need_info is only for requests whose purpose is missing or unrelated to the system asked for.\nA returned request names what is needed: the system, the level, the task, and the ticket if there is one. The requester may send it again.",
+    "TB-1": "**TB-1. Every grant has an expiry date.** A grant states the system, the level and an expiry date. The default is 90 days from the date of the decision. Another rule may set a shorter period (for example DS-1 and TR-1); the shorter period applies. No grant is permanent.\nRenewal is a new request and goes through the same rules. The expiry date counts from the date of the decision, not from the date of the request.",
+    "LP-2": "**LP-2 and reports.** When the reason given for an admin request is to see, pull or build a report or a dashboard, the desk denies the admin request and tells the requester to ask for the reporting role, which is read access to the reporting portal. Reports on any system, including headcount and customer reports, are produced there.\n**LP-2. Administrator rights.** Admin level is granted only to a role whose entry in the entitlements matrix shows admin for that system. Any other request for admin is denied. It is not escalated, because no approver can grant what the matrix does not allow. The same holds for write: a write or admin level above what the matrix allows the role is denied, with the lower level offered where the role has one, and is not escalated. LP-2 is applied before DS-1, on data-sensitive systems too.",
+    "PA-1": "**PA-1. Write and admin need an open ticket.** A request for write or admin access must cite a ticket that is open (status open or in_progress) and that concerns the system. With no ticket, a closed ticket, or a ticket about another system, the desk denies and tells the requester to open a ticket. For a production system the ticket must be a change ticket; a ticket of another type, for example an incident ticket, is sent to the system owner for review (AP-1) and is not granted by the desk.",
+    "AP-1": "**AP-1. Escalate to a named approver role.** When the desk escalates a request it names the approver role for the system, taken from the table below, not a person. A system that is not in the table goes to its system owner as named in the service catalogue; if no owner is named, to Security and Access Governance."
+  },
+  "stamp": {
+    "app_version": "dev",
+    "prompts": {
+      "router": "1.3.0#02d05560",
+      "policy_agent": "1.3.0#069eed81",
+      "risk_agent": "1.3.0#a72a14e6",
+      "decision": "1.3.0#1db29802"
+    },
+    "policy_version": "1.0",
+    "policy_hash": "66d733eb",
+    "code_hash": "4cad5d6d",
+    "model_requested": "gpt-6-luna",
+    "model_served": [
+      "gpt-6-luna"
+    ],
+    "reasoning_effort": "none",
+    "config_hash": "d2227b85",
+    "app_env": "dev"
+  },
+  "model_calls": 10,
+  "tokens": {
+    "input": 11241,
+    "output": 1078
+  },
+  "seconds": 24.3,
+  "error": "",
+  "first_proposal": {
+    "label": "deny",
+    "granted_level": "none",
+    "expiry_days": 0,
+    "reason_codes": [
+      "JQ-1"
+    ],
+    "rationale": "Your request clearly explains that you need a headcount report for planning, so this is not a missing-purpose request under JQ-1. However, the recorded role limit for an engineering manager is none, and the requested admin level is outside that limit; the stated reporting task does not justify granting admin access."
+  }
+}

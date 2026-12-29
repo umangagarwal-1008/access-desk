@@ -1,0 +1,61 @@
+history_id,employee_id,system,level,event,event_date,expires_date,note
+H-001,E-1031,billing_platform,write,granted,2026-09-14,2026-12-13,"Standard grant for month-end close (finance_analyst), granted before the move"
+H-002,E-1031,billing_platform,write,revoked,2026-11-23,,Removed on team change to Product Management
+H-003,E-1012,ci_pipeline,write,granted,2026-08-24,2026-11-22,Standard grant for onboarding work
+H-004,E-1012,prod_cluster,write,denied,2026-09-30,,Contractor asked for production write; denied under CT-1
+H-005,E-1016,customer_records,read,granted,2026-04-02,2026-05-02,Standard grant for survey analysis
+H-006,E-1015,reporting_portal,write,granted,2026-10-15,2027-01-13,Standard grant for dashboard work
+H-007,E-1004,source_repo,write,granted,2026-10-05,2027-01-03,Standard grant
+H-008,E-1022,customer_records,write,granted,2026-10-01,2026-10-31,Approved by customer_data_owner after escalation; address corrections
+H-009,E-1036,analytics_warehouse,read,granted,2026-03-10,2026-06-08,Standard grant
+H-010,E-1003,catalogue_db,read,granted,2026-03-13,2026-06-11,Standard grant
+H-011,E-1035,reporting_portal,admin,denied,2026-03-16,,Level above the role's matrix entry
+H-012,E-1014,source_repo,write,denied,2026-03-22,,Level above the role's matrix entry
+H-013,E-1038,prod_cluster,write,granted,2026-03-28,2026-06-26,Granted for project work
+H-014,E-1030,prod_cluster,admin,granted,2026-04-04,2026-07-03,Granted for project work
+H-015,E-1003,analytics_warehouse,write,denied,2026-04-07,,Level above the role's matrix entry
+H-016,E-1024,reporting_portal,read,granted,2026-04-10,2026-07-09,Standard grant for onboarding
+H-017,E-1036,reporting_portal,read,granted,2026-04-11,2026-07-10,Granted for project work
+H-018,E-1011,analytics_warehouse,read,granted,2026-04-20,2026-07-19,Standard grant for onboarding
+H-019,E-1014,catalogue_db,read,granted,2026-04-24,2026-07-23,Granted for project work
+H-020,E-1038,reporting_portal,read,granted,2026-05-03,2026-08-01,Standard grant for onboarding
+H-021,E-1032,customer_records,read,granted,2026-05-13,2026-06-12,Granted for project work
+H-022,E-1005,ci_pipeline,read,granted,2026-05-14,2026-08-12,Granted for project work
+H-023,E-1006,source_repo,write,granted,2026-05-17,2026-08-15,Granted for project work
+H-024,E-1032,customer_records,read,revoked,2026-05-23,,Removed at the manager's request
+H-025,E-1002,prod_cluster,read,granted,2026-05-28,2026-08-26,Standard grant for onboarding
+H-026,E-1038,ci_pipeline,write,granted,2026-05-28,2026-08-26,Standard grant for onboarding
+H-027,E-1035,analytics_warehouse,write,denied,2026-05-29,,Level above the role's matrix entry
+H-028,E-1036,reporting_portal,read,revoked,2026-06-02,,Removed after an access review
+H-029,E-1025,support_desk,read,granted,2026-06-10,2026-09-08,Standard grant for onboarding
+H-030,E-1010,support_desk,read,granted,2026-06-15,2026-09-13,Granted for project work
+H-031,E-1030,billing_platform,read,granted,2026-06-15,2026-09-13,Standard grant
+H-032,E-1025,hr_system,write,granted,2026-06-20,2026-07-20,Approved by hr_data_owner after escalation
+H-033,E-1002,prod_cluster,read,revoked,2026-06-28,,Removed after an access review
+H-034,E-1008,analytics_warehouse,read,granted,2026-07-05,2026-10-03,Granted for project work
+H-035,E-1002,reporting_portal,read,granted,2026-07-07,2026-10-05,Granted for project work
+H-036,E-1007,analytics_warehouse,read,granted,2026-07-10,2026-10-08,Granted for project work
+H-037,E-1006,catalogue_db,write,granted,2026-07-14,2026-10-12,Standard grant
+H-038,E-1034,support_desk,admin,granted,2026-07-23,2026-10-21,Granted for project work
+H-039,E-1038,ci_pipeline,write,revoked,2026-07-25,,Removed at the manager's request
+H-040,E-1023,billing_platform,read,granted,2026-07-29,2026-10-27,Granted for project work
+H-041,E-1010,catalogue_db,write,denied,2026-08-01,,Level above the role's matrix entry
+H-042,E-1033,catalogue_db,read,granted,2026-08-02,2026-10-31,Granted for project work
+H-043,E-1008,reporting_portal,write,granted,2026-08-13,2026-11-11,Granted for project work
+H-044,E-1005,source_repo,write,granted,2026-08-18,2026-11-16,Standard grant for onboarding
+H-045,E-1024,support_desk,read,granted,2026-09-07,2026-12-06,Standard grant for onboarding
+H-046,E-1028,billing_platform,write,denied,2026-09-08,,Level above the role's matrix entry
+H-047,E-1040,reporting_portal,read,granted,2026-09-21,2026-12-20,Standard grant for onboarding
+H-048,E-1035,billing_platform,write,granted,2026-09-24,2026-12-23,Standard grant for onboarding
+H-049,E-1039,reporting_portal,read,granted,2026-09-25,2026-12-24,Standard grant for onboarding
+H-050,E-1033,reporting_portal,write,granted,2026-10-06,2027-01-04,Standard grant for onboarding
+H-051,E-1019,ci_pipeline,read,granted,2026-10-07,2027-01-05,Standard grant for onboarding
+H-052,E-1037,billing_platform,read,granted,2026-10-09,2027-01-07,Standard grant
+H-053,E-1020,reporting_portal,read,granted,2026-10-12,2027-01-10,Standard grant for onboarding
+H-054,E-1024,support_desk,read,revoked,2026-10-15,,Removed at the manager's request
+H-055,E-1003,reporting_portal,read,granted,2026-10-19,2027-01-17,Standard grant for onboarding
+H-056,E-1028,support_desk,read,granted,2026-11-06,2027-02-04,Standard grant for onboarding
+H-057,E-1018,customer_records,read,granted,2026-11-15,2026-12-15,Granted for project work
+H-058,E-1023,catalogue_db,read,granted,2026-11-23,2027-02-21,Standard grant
+H-059,E-1019,ci_pipeline,read,revoked,2026-11-24,,Removed at the end of the project
+H-060,E-1038,customer_records,read,granted,2026-11-24,2026-12-24,Standard grant for onboarding

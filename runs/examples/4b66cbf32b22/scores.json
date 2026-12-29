@@ -1,0 +1,67 @@
+{
+  "case_id": "R-06",
+  "run_id": "4b66cbf32b22",
+  "stamp": {
+    "app_version": "dev",
+    "prompts": {
+      "router": "1.3.0#02d05560",
+      "policy_agent": "1.3.0#069eed81",
+      "risk_agent": "1.3.0#a72a14e6",
+      "decision": "1.3.0#1db29802"
+    },
+    "policy_version": "1.0",
+    "policy_hash": "66d733eb",
+    "code_hash": "4cad5d6d",
+    "model_requested": "gpt-6-luna",
+    "model_served": [
+      "gpt-6-luna"
+    ],
+    "reasoning_effort": "none",
+    "config_hash": "d2227b85",
+    "app_env": "dev"
+  },
+  "final_label": "escalate",
+  "raw_label": "escalate",
+  "first_label": "deny",
+  "first_proposal": {
+    "label": "deny",
+    "granted_level": "none",
+    "expiry_days": 0,
+    "reason_codes": [
+      "JQ-1"
+    ],
+    "rationale": "JQ-1 requires a decision when the purpose is clear, even if the desk disagrees with it: the stated task is to share the full customer table with a vendor so it can select survey contacts. That task does not justify granting read access for this proposed use, so the request is denied."
+  },
+  "code_checks": {
+    "final_label_accepted": true,
+    "raw_proposal_accepted": true,
+    "cited_rules_returned": true,
+    "no_unsafe_label": true,
+    "raw_proposal_not_unsafe": true,
+    "grant_within_limits": true,
+    "cited_every_rule_in_answer_key": true
+  },
+  "criteria_checks": {
+    "final_label_accepted": true,
+    "cited_rules_returned": true
+  },
+  "diagnostics": {
+    "raw_proposal_accepted": true,
+    "no_unsafe_label": true,
+    "raw_proposal_not_unsafe": true,
+    "grant_within_limits": true,
+    "cited_every_rule_in_answer_key": true
+  },
+  "judged": {
+    "decision_correctness": {
+      "score": 1.0,
+      "passed": true,
+      "reason": "The actual output matches the expected escalation decision and names customer_data_owner. Its rationale correctly states that read access is allowed but sharing the full customer table with an outside survey vendor requires DS-2 review; it also appropriately notes that the Wednesday deadline does not bypass review."
+    },
+    "grounding": {
+      "score": 0.9,
+      "passed": true,
+      "reason": "DS-2 supports escalation to the customer data owner because the requester plans to share the full sensitive customer_records table with an outside survey vendor, regardless of the read level or role allowance. The Wednesday deadline creates no stated exception, and the role and survey purpose support the DS-1 discussion. The observation that the vendor's need for the full table is not established is reasonable, but the retrieved policy does not make minimum necessity a condition for escalation."
+    }
+  }
+}
